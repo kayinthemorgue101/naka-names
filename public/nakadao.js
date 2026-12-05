@@ -31,14 +31,14 @@ function topicHtml(t) {
   const status = t.status === 'open' ? tr('dao.status.open', 'Voting open') : tr('dao.status.closed', esc(t.status || 'closed'));
   const winners = (t.rounds || []).filter((r) => r.winner).map((r) => {
     const c = t.candidates.find((x) => x.id === r.winner);
-    const w = esc(c?.card?.title || r.winner);
+    const w = esc(c?.card?.title || c?.title || r.winner);
     return `<p class="dim">${tr('dao.winner', `Round ${r.round} winner: ${w}`, { n: r.round, w })}</p>`;
   }).join('');
   const row = (c, i) => {
-    const name = esc(c.card?.title || tr('dao.unknown', 'Unknown collection'));
+    const name = esc(c.card?.title || c.title || tr('dao.unknown', 'Unknown collection'));
     const artist = c.card?.artist ? esc(c.card.artist) : '';
     const ed = c.card?.editionSize ? ` · ${tr('dao.ed', `${fmt(c.card.editionSize)} ed.`, { n: fmt(c.card.editionSize) })}` : '';
-    const img = c.card && /^listing_\d+$/.test(c.listingId || '') ? `<img src="/api/nakadao/img/thumbnail/${c.listingId}" alt="" loading="lazy" width="44" height="44">` : `<span class="dao-ph">?</span>`;
+    const img = c.card && /^listing_\d+$/.test(c.listingId || '') ? `<img src="/api/nakadao/img/thumbnail/${c.listingId}" alt="" loading="lazy" width="44" height="44">` : `<span class="dao-ph dao-ph-shield" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M16 5 6 9v7c0 6 4.5 9.5 10 11 5.5-1.5 10-5 10-11V9z" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>`;
     return `<li class="dao-row${i === 0 && c.votes ? ' lead' : ''}"><span class="dao-rank">${i + 1}</span>${img}
       <div class="dao-main"><p class="dao-name"><b>${name}</b>${artist ? ` <span class="dim">${artist}${ed}</span>` : ''}</p>
       <div class="dao-bar"><i style="width:${((c.votes / max) * 100).toFixed(2)}%"></i></div></div>

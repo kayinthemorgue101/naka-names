@@ -146,6 +146,8 @@ a.claim:hover{text-decoration:none;filter:brightness(1.1)}
 .dao-row.lead .dao-rank{color:var(--pink)}
 .dao-row img,.dao-ph{width:44px;height:44px;border-radius:8px;flex:none;object-fit:cover;image-rendering:pixelated;background:var(--panel2);border:1px solid var(--line)}
 .dao-ph{display:flex;align-items:center;justify-content:center;color:var(--dim)}
+.dao-ph-shield{color:var(--pink)}
+.dao-ph-shield svg{display:block}
 .dao-main{flex:1;min-width:0}
 .dao-name{margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dao-name .dim{font-size:12px}
 .dao-bar{height:8px;background:var(--panel2);border-radius:99px;overflow:hidden}

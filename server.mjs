@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { classify, isShieldedAddress, RESERVED_LABELS, NAME_ENDINGS } from './rules.mjs';
+import { slimTopic } from './council.mjs';
 
 import { stakingInfo, shnakasIcs } from './staking.mjs';
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -252,17 +253,6 @@ async function refreshAvg() {
 const VOTE_TOPICS = 'https://backend-vote-production.up.railway.app/api/vote/topics';
 const MKT_IMG = 'https://backend-marketplace-production.up.railway.app/api/marketplace/listings';
 let dao = { body: null, fetchedAt: null, at: 0, inflight: null };
-const slimCard = (c) => c && { title: c.title ?? null, artist: c.artistName ?? null, artistSocial: c.artistSocial ?? null, price: c.price ?? null, editionSize: c.editionSize ?? null };
-function slimTopic(t) {
-  const totals = t.totals || {};
-  return {
-    id: t.id, title: t.title, titleZh: t.titleZh ?? null, blurb: t.blurb ?? null, blurbZh: t.blurbZh ?? null,
-    status: t.status, round: t.round, openedAt: t.openedAt ?? null, closesAt: t.closesAt ?? null, showTotalsLive: t.showTotalsLive !== false,
-    snapshotHeight: t.snapshot?.height ?? null, ballots: t.ballots ?? null, none: totals.none ?? 0,
-    candidates: (t.candidates || []).filter((c) => c.id !== 'none').map((c) => ({ id: c.id, listingId: c.listingId ?? null, votes: totals[c.id] ?? 0, card: slimCard(c.card) })),
-    rounds: (t.rounds || []).map((r) => ({ round: r.round, winner: r.winner ?? null, ballots: r.ballots ?? null, closedAt: r.closedAt ?? null })),
-  };
-}
 async function daoInfo() {
   if (dao.body && Date.now() - dao.at < 60_000) return { ...dao.body, fetchedAt: dao.fetchedAt, stale: false };
   if (!dao.inflight) dao.inflight = (async () => {
